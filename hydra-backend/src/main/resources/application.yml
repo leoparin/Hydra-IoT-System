@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hydra-iot-monitor
+  datasource:
+    url: jdbc:mysql://localhost:3306/iot_db?useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: YOUR_DATABASE_PASSWORD
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      # password: 
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true

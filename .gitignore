@@ -1,0 +1,29 @@
+# === Java/Maven ===
+target/
+*.class
+.mtj.tmp/
+*.jar
+*.war
+*.ear
+*.properties
+!application.yml # 排除 application.yml，这个需要提交
+
+# === Frontend/Node ===
+node_modules/
+dist/
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === IDE ===
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+__MACOSX/

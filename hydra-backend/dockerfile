@@ -1,0 +1,34 @@
+# 1. 选择带 JDK/JRE 的 Ubuntu 基础镜像（这里以 Java 21 为例）
+FROM eclipse-temurin:21-jre-noble
+
+# 2. 设置环境变量：告诉系统和 Java 接下来要使用 UTF-8 编码
+ENV LANG=zh_CN.UTF-8
+ENV LANGUAGE=zh_CN:zh
+ENV LC_ALL=zh_CN.UTF-8
+
+# 3. 换源并安装中文语言包和基础字体
+# noble 是 Ubuntu 24.04 的代号。国内服务器构建时换成阿里云源可以大幅加速
+RUN sed -i 's/archive.ubuntu.com/mirrors.aliyun.com/g' /etc/apt/sources.list && \
+    sed -i 's/security.ubuntu.com/mirrors.aliyun.com/g' /etc/apt/sources.list && \
+    apt-get update && \
+    # 安装中文语言包
+    apt-get install -y locales language-pack-zh-hans && \
+    # 生成 zh_CN.UTF-8 语言环境
+    locale-gen zh_CN.UTF-8 && \
+    # 安装开源的文泉驿微米黑中文字体（解决图片/PDF中文变方块的问题）
+    apt-get install -y fonts-wqy-microhei && \
+    # 清理缓存，减小镜像体积
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# 4. 设置工作目录
+WORKDIR /app
+
+# 5. 复制你本地打好的 jar 包（假设名字叫 my-project.jar）
+COPY target/*.jar app.jar
+
+# 6. 声明端口
+EXPOSE 8080
+
+# 7. 启动命令（明确指定 file.encoding=UTF-8，双重保险防乱码）
+ENTRYPOINT ["java", "-Dfile.encoding=UTF-8", "-Dsun.jnu.encoding=UTF-8", "-jar", "app.jar"]
