@@ -7,6 +7,7 @@ import com.hydra.iot.service.DeviceDataService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -21,6 +22,15 @@ public class DeviceDataController {
     @PostMapping
     public ResponseEntity<DeviceData> create(@RequestBody DeviceData data) {
         deviceDataService.save(data);
+        return ResponseEntity.ok(data);
+    }
+
+    @GetMapping("/history/{deviceId}")
+    public ResponseEntity<List<DeviceData>> history(
+            @PathVariable String deviceId,
+            @RequestParam(name = "limit", defaultValue = "50") int limit
+    ) {
+        List<DeviceData> data = deviceDataService.getHistory(deviceId, limit);
         return ResponseEntity.ok(data);
     }
 

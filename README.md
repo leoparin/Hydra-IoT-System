@@ -14,6 +14,7 @@ Hydra IoT Monitor 是一套专为弱网环境下设计的、具备高可用状�
  
  Python 模拟硬件   <====>   本地 EMQX Broker   <====>   Java Spring Boot   ====>   Redis (存最新在线状态)
  (带温湿度传感器)             (MQTT 协议中转)              (业务逻辑处理)      ====>   MySQL (存历史温湿度)
+```
 🛠️ 技术栈
 边缘端：Python (Paho-MQTT)
 传输层：EMQX (MQTT 5.0)

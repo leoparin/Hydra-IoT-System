@@ -2,8 +2,8 @@ import paho.mqtt.client as mqtt
 import time, random, json
 
 # ================= 基础配置 =================
-broker, port = "YOUR_SERVER_PUBLIC_IP", 1883
-# broker, port = "127.0.0.1", 1883
+# broker, port = "YOUR_SERVER_PUBLIC_IP", 1883
+broker, port = "127.0.0.1", 1883
 device_id = "SENSOR-PYTHON-01"
 data_topic = "hydra/iot/data"                   # 传感器数据上报主题
 status_topic = f"device/status/{device_id}"     # 设备在线状态主题
